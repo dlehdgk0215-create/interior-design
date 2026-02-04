@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>interior design</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* [1] 기본 설정 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        /* [핵심] 부드러운 스크롤 효과 */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: #111;
+            background-color: #ffffff;
+            padding-top: 80px; /* PC 기준 헤더 높이만큼 여백 */
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        .inner-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* [2] 헤더 스타일 */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: #FFFFFF;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+            /* 모바일에서 메뉴가 많아지면 스크롤 가능하게 처리하거나 높이 자동 조절 */
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            cursor: pointer;
+            flex-shrink: 0; /* 로고 찌그러짐 방지 */
+        }
+
+        .logo-symbol { font-size: 24px; font-weight: 700; color: #d8cbb7; }
+        .logo-text { font-size: 15px; font-weight: 500; color: #333; letter-spacing: 0.5px; }
+
+        header nav ul {
+            display: flex;
+            gap: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #111;
+            white-space: nowrap;
+        }
+
+        header nav ul li:hover { color: #c5a065; cursor: pointer; }
+
+
+        /* [3] 메인 슬라이드 영역 */
+        .hero-wrap {
+            background-color: #FFFFFF;
+            width: 100%;
+            padding-bottom: 80px; 
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .slider-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 30px;
+        }
+
+        .slider-container {
+            width: 100%;
+            height: 450px; /* PC 높이 */
+            overflow: hidden; 
+            border-radius: 4px;
+            background-color: #ddd;
+            position: relative;
+        }
+
+        .slider-track {
+            display: flex;
+            width: 400%; 
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slide {
+            width: 25%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: -40px; 
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+        }
+        
+        .dot {
+            width: 10px;
+            height: 10px;
+            background-color: #ccc; 
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .dot.active {
+            background-color: #bfa67a; 
+            width: 30px; 
+            border-radius: 5px;
+        }
+
+        .arrow-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: transparent; 
+            border: none;
+            color: rgba(255, 255, 255, 0.8); 
+            font-size: 40px;
+            font-weight: 300;
+            cursor: pointer;
+            z-index: 20;
+            padding: 20px;
+            transition: color 0.3s;
+        }
+
+        .arrow-btn:hover {
+            color: #fff; 
+            background-color: rgba(0,0,0,0.1); 
+        }
+
+        .prev-btn { left: 0; }
+        .next-btn { right: 0; }
+
+
+        /* [4] 섹션 공통 및 서울 섹션 */
+        /* PC 기준 스크롤 여백 */
+        #seoul-section, #gyeonggi-section, #daejeon-section, #others-section {
+            scroll-margin-top: 100px; 
+        }
+
+        .seoul-section-wrapper {
+            background-color: #FFF8E7; 
+            width: 100%;
+            padding: 60px 0 80px;
+        }
+
+        .region-section {
+            background-color: #FFFFFF;
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #222;
+            margin-bottom: 20px;
+            padding-left: 5px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 30px 15px;
+        }
+
+        .card { display: flex; flex-direction: column; gap: 10px; }
+        
+        .card-img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background-color: #eee;
+            border-radius: 2px;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            transition: opacity 0.3s, transform 0.3s;
+        }
+        .card-img:hover { opacity: 0.9; cursor: pointer; transform: scale(1.02); }
+
+        .img-type-1 { background-image: url('https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=500&auto=format&fit=crop&q=60'); }
+        .img-type-2 { background-image: url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=500&auto=format&fit=crop&q=60'); }
+        .img-type-3 { background-image: url('https://images.unsplash.com/photo-1590490360182-c33d57733427?w=500&auto=format&fit=crop&q=60'); }
+        .img-type-4 { background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=500&auto=format&fit=crop&q=60'); }
+        .img-type-5 { background-image: url('https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=500&auto=format&fit=crop&q=60'); }
+        .img-type-6 { background-image: url('https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=500&auto=format&fit=crop&q=60'); }
+
+        .card-title {
+            font-size: 11px;
+            color: #555;
+            text-align: center;
+            line-height: 1.4;
+            font-weight: 500;
+        }
+
+        /* [5] 푸터 */
+        footer {
+            background-color: #fffef5;
+            border-top: 1px solid #eee;
+            padding: 50px 0;
+            font-size: 11px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        .footer-left strong { font-weight: 700; color: #333; display: block; margin-bottom: 5px;}
+        .footer-right { display: flex; gap: 15px; }
+        .sns-icon { width: 24px; height: 24px; fill: #333; cursor: pointer; transition: fill 0.2s; }
+        .sns-icon:hover { fill: #c5a065; }
+
+        /* [6] 모바일 반응형 최적화 */
+        @media (max-width: 1200px) {
+            .grid-container { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            /* 헤더: 모바일에서는 세로로 배치하고 간격 줄임 */
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 10px;
+            }
+            
+            /* 메뉴: 여러 줄로 꺾이도록 설정 (wrap) */
+            header nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px 15px; /* 세로 10px, 가로 15px 간격 */
+                font-size: 13px; /* 글자 살짝 줄임 */
+            }
+
+            /* 본문 여백: 헤더가 두 줄이 되므로 상단 여백을 더 줌 */
+            body { padding-top: 160px; }
+
+            /* 스크롤 위치 보정: 헤더가 커진 만큼 더 아래로 이동 */
+            #seoul-section, #gyeonggi-section, #daejeon-section, #others-section {
+                scroll-margin-top: 170px;
+            }
+
+            /* 슬라이드: 모바일에서 너무 높지 않게 조정 */
+            .slider-container {
+                height: 300px; /* 450px -> 300px */
+            }
+            .slider-wrapper { margin: 0 15px; }
+            .arrow-btn { font-size: 30px; padding: 10px; } /* 화살표 크기 축소 */
+            
+            /* 그리드: 모바일은 2열 */
+            .grid-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="logo-area" onclick="location.href='index.html'">
+            <span class="logo-symbol">아늑</span>
+            <span class="logo-text">aank hotel</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="hotelsub.html">아늑호텔</a></li>
+                <li><a href="content.html">콘텐츠</a></li>
+                
+                <li><a href="#seoul-section">서울</a></li>
+                <li><a href="#gyeonggi-section">경기/인천</a></li>
+                <li><a href="#daejeon-section">대전/충청</a></li>
+                <li><a href="#others-section">기타 (강원, 경상, 부산, 전주)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero-wrap">
+        <div class="slider-wrapper">
+            
+            <button class="arrow-btn prev-btn" onclick="prevSlide()">&#10094;</button>
+
+            <div class="slider-container">
+                <div class="slider-track" id="slider-track">
+                    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1400&auto=format&fit=crop');"></div>
+                    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1400&auto=format&fit=crop');"></div>
+                    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1400&auto=format&fit=crop');"></div>
+                    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1400&auto=format&fit=crop');"></div>
+                </div>
+            </div>
+
+            <button class="arrow-btn next-btn" onclick="nextSlide()">&#10095;</button>
+
+            <div class="slider-dots">
+                <div class="dot active" onclick="moveToSlide(0)"></div>
+                <div class="dot" onclick="moveToSlide(1)"></div>
+                <div class="dot" onclick="moveToSlide(2)"></div>
+                <div class="dot" onclick="moveToSlide(3)"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="seoul-section-wrapper" id="seoul-section">
+        <div class="inner-container">
+            <h3 class="section-title">서울</h3>
+            <div class="grid-container">
+                <div class="card"><div class="card-img img-type-1"></div><p class="card-title">Insta Hotel<br>Gangnam</p></div>
+                <div class="card"><div class="card-img img-type-2"></div><p class="card-title">Insta Hotel<br>Hongdae</p></div>
+                <div class="card"><div class="card-img img-type-3"></div><p class="card-title">Insta Hotel<br>Itaewon</p></div>
+                <div class="card"><div class="card-img img-type-4"></div><p class="card-title">Insta Hotel<br>Jamsil</p></div>
+                <div class="card"><div class="card-img img-type-5"></div><p class="card-title">Insta Hotel<br>Yeouido</p></div>
+                <div class="card"><div class="card-img img-type-6"></div><p class="card-title">Insta Hotel<br>Jongno</p></div>
+                <div class="card"><div class="card-img img-type-1"></div><p class="card-title">Insta Hotel<br>Myeongdong</p></div>
+                <div class="card"><div class="card-img img-type-2"></div><p class="card-title">Insta Hotel<br>Seongsu</p></div>
+            </div>
+        </div>
+    </div>
+
+    <section class="region-section" id="gyeonggi-section">
+        <div class="inner-container">
+            <h3 class="section-title">경기</h3>
+            <div class="grid-container">
+                <div class="card"><div class="card-img img-type-3"></div><p class="card-title">Suwon<br>Yeongtong</p></div>
+                <div class="card"><div class="card-img img-type-4"></div><p class="card-title">Bundang<br>Seohyun</p></div>
+                <div class="card"><div class="card-img img-type-5"></div><p class="card-title">Ilsan<br>Kintex</p></div>
+                <div class="card"><div class="card-img img-type-6"></div><p class="card-title">Pangyo<br>Valley</p></div>
+                <div class="card"><div class="card-img img-type-1"></div><p class="card-title">Yongin<br>Everland</p></div>
+                <div class="card"><div class="card-img img-type-2"></div><p class="card-title">Gimpo<br>Airport</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="region-section">
+        <div class="inner-container">
+            <h3 class="section-title">인천</h3>
+            <div class="grid-container">
+                <div class="card"><div class="card-img img-type-5"></div><p class="card-title">Incheon<br>Airport T1</p></div>
+                <div class="card"><div class="card-img img-type-6"></div><p class="card-title">Songdo<br>Central Park</p></div>
+                <div class="card"><div class="card-img img-type-1"></div><p class="card-title">Bupyeong<br>Station</p></div>
+                <div class="card"><div class="card-img img-type-2"></div><p class="card-title">Wolmido<br>Ocean</p></div>
+                <div class="card"><div class="card-img img-type-3"></div><p class="card-title">Chinatown<br>Incheon</p></div>
+                <div class="card"><div class="card-img img-type-4"></div><p class="card-title">Yeongjong<br>Island</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="region-section" id="daejeon-section">
+        <div class="inner-container">
+            <h3 class="section-title">대전 / 충청</h3>
+            <div class="grid-container">
+                <div class="card"><div class="card-img img-type-2"></div><p class="card-title">Daejeon<br>Yuseong</p></div>
+                <div class="card"><div class="card-img img-type-5"></div><p class="card-title">Cheonan<br>Du-jeong</p></div>
+                <div class="card"><div class="card-img img-type-1"></div><p class="card-title">Cheongju<br>Terminal</p></div>
+                <div class="card"><div class="card-img img-type-3"></div><p class="card-title">Asan<br>Spa</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="region-section" id="others-section">
+        <div class="inner-container">
+            <h3 class="section-title">기타 (강원, 경상, 부산, 전주)</h3>
+            <div class="grid-container">
+                <div class="card"><div class="card-img img-type-6"></div><p class="card-title">Gangneung<br>Beach</p></div>
+                <div class="card"><div class="card-img img-type-4"></div><p class="card-title">Sokcho<br>Port</p></div>
+                <div class="card"><div class="card-img img-type-1"></div><p class="card-title">Daegu<br>Dongseongno</p></div>
+                <div class="card"><div class="card-img img-type-3"></div><p class="card-title">Busan<br>Haeundae</p></div>
+                <div class="card"><div class="card-img img-type-5"></div><p class="card-title">Jeonju<br>Hanok Village</p></div>
+                <div class="card"><div class="card-img img-type-2"></div><p class="card-title">Gyeongju<br>Hwangnidan</p></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="inner-container footer-content">
+            <div class="footer-left">
+                <strong>(주)Insta Hotel (호텔 인스타)</strong>
+                <p>
+                    대표자: 홍길동 | 사업자등록번호: 123-45-67890<br>
+                    주소: 경기도 수원시 영통구 영통로 94-6<br>
+                    Tel: 031-123-4567 | Fax: 031-123-4568 | Email: info@instahotelkorea.com<br>
+                    COPYRIGHT © 2026 INSTA HOTEL. ALL RIGHTS RESERVED.
+                </p>
+            </div>
+            <div class="footer-right">
+                <a href="#" title="Instagram"><svg class="sns-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.9 0-184.9zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a>
+                <a href="#" title="KakaoTalk"><svg class="sns-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M256 32C114.6 32 0 125.1 0 240c0 49.6 21.4 95 57 130.7C44.5 421.1 2.7 466 2.2 466.5c-2.2 2.3-2.8 5.7-1.5 8.7S4.8 480 8 480c66.3 0 116-31.8 140.6-51.4 32.7 12.3 69 19.4 107.4 19.4 141.4 0 256-93.1 256-208S397.4 32 256 32z"/></svg></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. 헤더 색상 변경 로직
+        const header = document.getElementById('main-header');
+        const seoulSection = document.getElementById('seoul-section');
+
+        window.addEventListener('scroll', () => {
+            const headerHeight = header.offsetHeight;
+            const seoulRect = seoulSection.getBoundingClientRect();
+            if (seoulRect.top <= headerHeight && seoulRect.bottom >= headerHeight) {
+                header.style.backgroundColor = '#FFF8E7'; 
+            } else {
+                header.style.backgroundColor = '#FFFFFF'; 
+            }
+        });
+
+        // 2. 슬라이드 로직
+        const sliderTrack = document.getElementById('slider-track');
+        const dots = document.querySelectorAll('.dot');
+        let currentIndex = 0;
+        const totalSlides = 4;
+
+        function updateSlider() {
+            const offset = -currentIndex * 25;
+            sliderTrack.style.transform = `translateX(${offset}%)`;
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[currentIndex].classList.add('active');
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            updateSlider();
+        }
+
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+            updateSlider();
+        }
+
+        function moveToSlide(index) {
+            currentIndex = index;
+            updateSlider();
+        }
+
+        let autoSlide = setInterval(nextSlide, 3000);
+
+        const arrowBtns = document.querySelectorAll('.arrow-btn');
+        arrowBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                clearInterval(autoSlide); 
+                autoSlide = setInterval(nextSlide, 3000); 
+            });
+        });
+    </script>
+
+</body>
+</html>
