@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>아늑호텔 - 콘텐츠</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* [1] 공통 초기화 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        body {
+            color: #111;
+            background-color: #fffef5; /* 전체 배경: 연한 아이보리 톤 (디자인 반영) */
+            padding-top: 80px;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul, li { list-style: none; }
+        button { border: none; background: none; cursor: pointer; font-family: inherit; }
+
+        /* 컨테이너 */
+        .inner-container {
+            max-width: 1300px; /* 콘텐츠가 많아서 폭을 조금 넓게 잡음 */
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* [2] 헤더 (서브페이지 스타일: 경계선 없음) */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: #FFFFFF;
+            padding: 25px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: none; 
+        }
+
+        .logo-area { display: flex; align-items: baseline; gap: 8px; cursor: pointer; }
+        .logo-symbol { font-size: 24px; font-weight: 700; color: #d8cbb7; }
+        .logo-text { font-size: 15px; font-weight: 500; color: #333; letter-spacing: 0.5px; }
+
+        header nav ul { display: flex; gap: 30px; font-size: 14px; font-weight: 500; color: #111; white-space: nowrap; }
+        header nav ul li:hover { color: #c5a065; cursor: pointer; }
+        /* 현재 페이지 활성화 표시 */
+        .active-page { color: #c5a065; font-weight: 700; }
+
+
+        /* [3] 블로그 섹션 */
+        .blog-section {
+            padding: 60px 0 80px;
+        }
+
+        .section-header {
+            margin-bottom: 30px;
+        }
+        .section-header h2 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+        .section-header p { font-size: 13px; color: #888; font-weight: 300; }
+
+        /* 블로그 그리드 (4열) */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px 20px;
+            margin-bottom: 50px;
+        }
+
+        .blog-card {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .blog-thumb {
+            width: 100%;
+            aspect-ratio: 1 / 1; /* 정사각형 */
+            background-color: #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+        .blog-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+        .blog-thumb:hover img { transform: scale(1.05); }
+
+        /* 이미지 위 로고 오버레이 (디자인 반영) */
+        .thumb-overlay {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background-color: rgba(0,0,0,0.3);
+            color: #fff;
+            padding: 2px 6px;
+            font-size: 10px;
+            border-radius: 2px;
+        }
+
+        .blog-info h3 {
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 10px;
+            color: #222;
+            /* 2줄 이상 말줄임 */
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #888;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+        .meta-left { display: flex; gap: 5px; align-items: center; }
+        .meta-right { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+
+
+        /* 페이지네이션 & 검색 */
+        .pagination-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-box {
+            position: relative;
+            width: 200px;
+            border-bottom: 1px solid #ddd;
+        }
+        .search-box input {
+            width: 100%;
+            border: none;
+            padding: 5px;
+            font-size: 12px;
+            outline: none;
+            background: transparent;
+            text-align: center;
+        }
+        .search-box input::placeholder { color: #ccc; }
+
+        .page-numbers {
+            display: flex;
+            gap: 15px;
+            font-size: 13px;
+            color: #aaa;
+        }
+        .page-numbers span { cursor: pointer; }
+        .page-numbers span.active { color: #333; font-weight: bold; }
+
+
+        /* [4] 인스타그램 섹션 */
+        .insta-section {
+            padding: 60px 0 100px;
+        }
+
+        .insta-title-area {
+            margin-bottom: 20px;
+        }
+        .insta-id {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* 인스타 그리드 (7열 - 디자인 반영) */
+        .insta-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .insta-item {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background-color: #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+        .insta-item img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.2s; }
+        .insta-item:hover img { opacity: 0.8; }
+
+        /* 오버레이 아이콘 (영상 표시 등) */
+        .icon-overlay {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: #fff;
+            font-size: 12px;
+            text-shadow: 0 0 3px rgba(0,0,0,0.5);
+        }
+        /* 하단 텍스트 오버레이 */
+        .text-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 8px;
+            background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* 더보기 버튼 */
+        .btn-more-wrap { text-align: center; }
+        .btn-more {
+            background-color: #333;
+            color: #fff;
+            padding: 10px 40px;
+            font-size: 12px;
+            border-radius: 2px;
+        }
+
+
+        /* [5] 푸터 */
+        footer {
+            background-color: #fffef5;
+            border-top: 1px solid #eee;
+            padding: 50px 0;
+            font-size: 11px;
+            color: #666;
+            line-height: 1.6;
+        }
+        .footer-content {
+            display: flex; justify-content: space-between; align-items: flex-end;
+            max-width: 1300px; margin: 0 auto; padding: 0 20px;
+        }
+        .footer-left strong { font-weight: 700; color: #333; display: block; margin-bottom: 5px;}
+        .footer-right { display: flex; gap: 15px; }
+        .sns-icon { width: 24px; height: 24px; fill: #333; cursor: pointer; transition: fill 0.2s; }
+        .sns-icon:hover { fill: #c5a065; }
+
+        /* 반응형 */
+        @media (max-width: 1024px) {
+            .blog-grid { grid-template-columns: repeat(3, 1fr); }
+            .insta-grid { grid-template-columns: repeat(5, 1fr); }
+        }
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 20px; }
+            header nav ul { flex-wrap: wrap; justify-content: center; gap: 15px; }
+            body { padding-top: 140px; }
+            
+            .blog-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+            .insta-grid { grid-template-columns: repeat(3, 1fr); gap: 5px; }
+            .footer-content { flex-direction: column; gap: 20px; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area" onclick="location.href='index.html'">
+            <span class="logo-symbol">아늑</span>
+            <span class="logo-text">aank hotel</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="hotelsub.html">아늑호텔</a></li>
+                <li><a href="content.html">콘텐츠</a></li>
+                <li><a href="index.html#seoul-section">서울</a></li>
+                <li><a href="index.html#gyeonggi-section">경기/인천</a></li>
+                <li><a href="index.html#daejeon-section">대전/충청</a></li>
+                <li><a href="index.html#others-section">기타 (강원, 경상, 부산, 전주)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="blog-section">
+        <div class="inner-container">
+            <div class="section-header">
+                <h2>아늑호텔 블로그</h2>
+                <p>아늑호텔 크리에이터 [아늑서포터즈]가 직접 다녀온 호텔과 찐 리얼후기♥</p>
+            </div>
+
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-thumb">
+                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=500" alt="review1">
+                        <div class="thumb-overlay">아늑리뷰</div>
+                    </div>
+                    <div class="blog-info">
+                        <h3>[수원] 감성 숙소 아늑료칸 수원점 후기 | 히노끼 온천 디톡스</h3>
+                        <div class="blog-meta">
+                            <div class="meta-left">♡ 8</div>
+                            <div class="meta-right"><span>신동윤</span><span>조회 10</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-thumb">
+                        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=500" alt="review2">
+                    </div>
+                    <div class="blog-info">
+                        <h3>"전국에서도 일본료칸 감성을 느낄 수 있다면 믿으시겠어요?"</h3>
+                        <div class="blog-meta">
+                            <div class="meta-left">♡ 12</div>
+                            <div class="meta-right"><span>조소영</span><span>조회 45</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-thumb">
+                        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=500" alt="review3">
+                    </div>
+                    <div class="blog-info">
+                        <h3>대전유성온천호텔 대전용전점 스탠다드룸 후기 | 대전 감성숙소</h3>
+                        <div class="blog-meta">
+                            <div class="meta-left">♡ 5</div>
+                            <div class="meta-right"><span>류나래</span><span>조회 17</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-thumb">
+                        <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=500" alt="review4">
+                    </div>
+                    <div class="blog-info">
+                        <h3>아늑호텔 포항 수원점 디럭스 스위트 사다리 숙박 후기</h3>
+                        <div class="blog-meta">
+                            <div class="meta-left">♡ 8</div>
+                            <div class="meta-right"><span>콩나래</span><span>조회 43</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-thumb">
+                        <img src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=500" alt="review5">
+                    </div>
+                    <div class="blog-info">
+                        <h3>평택 감성숙소 추천 | 아늑호텔 로얄 듀플렉스 더도어 펜트하우스 숙박 후기</h3>
+                        <div class="blog-meta">
+                            <div class="meta-left">♡ 9</div>
+                            <div class="meta-right"><span>류나래</span><span>조회 44</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-thumb">
+                        <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=500" alt="review6">
+                    </div>
+                    <div class="blog-info">
+                        <h3>[숙대] 서울 가성비 호텔 아늑호텔 건대점 숙박 후기</h3>
+                        <div class="blog-meta">
+                            <div class="meta-left">♡ 4</div>
+                            <div class="meta-right"><span>신동윤</span><span>조회 48</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-thumb">
+                        <img src="https://images.unsplash.com/photo-1522771753035-4850d3a5d499?w=500" alt="review7">
+                    </div>
+                    <div class="blog-info">
+                        <h3>[수원] 수원역 신상 호텔 아늑호텔 수원점 숙박 후기</h3>
+                        <div class="blog-meta">
+                            <div class="meta-left">♡ 0</div>
+                            <div class="meta-right"><span>손동운</span><span>조회 31</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-thumb">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=500" alt="review8">
+                    </div>
+                    <div class="blog-info">
+                        <h3>종로호텔 추천 더휴식 아늑호텔 인천 부평점 리모델링으로 더욱 깔끔한 가성비 숙소</h3>
+                        <div class="blog-meta">
+                            <div class="meta-left">♡ 1</div>
+                            <div class="meta-right"><span>김자영</span><span>조회 33</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pagination-area">
+                <div class="search-box">
+                    <input type="text" placeholder="Search">
+                </div>
+                <div class="page-numbers">
+                    <span>&lt;</span>
+                    <span class="active">1</span>
+                    <span>2</span>
+                    <span>3</span>
+                    <span>&gt;</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="insta-section">
+        <div class="inner-container">
+            <div class="insta-title-area">
+                <h2>아늑호텔 인스타그램</h2>
+                <p class="insta-id">@aankhotel.official</p>
+            </div>
+
+            <div class="insta-grid">
+                <div class="insta-item"><img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=300" alt="insta"><div class="text-overlay">디지털 노마드...</div></div>
+                <div class="insta-item"><img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=300" alt="insta"><div class="icon-overlay">📹</div></div>
+                <div class="insta-item"><img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=300" alt="insta"><div class="text-overlay">헬스장+조식...</div></div>
+                <div class="insta-item"><img src="https://images.unsplash.com/photo-1512918760532-3ea44e008ecf?w=300" alt="insta"><div class="text-overlay">요즘 자취하나요?</div></div>
+                <div class="insta-item"><img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=300" alt="insta"><div class="icon-overlay">📂</div></div>
+                <div class="insta-item"><img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=300" alt="insta"><div class="text-overlay">천안에서 만나는...</div></div>
+                <div class="insta-item"><img src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=300" alt="insta"><div class="text-overlay">아늑호텔 챌린지</div></div>
+                
+                <div class="insta-item"><img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=300" alt="insta"><div class="text-overlay">동굴 컨셉 호텔?</div></div>
+                <div class="insta-item"><img src="https://images.unsplash.com/photo-1586611311854-56d808f3cd38?w=300" alt="insta"><div class="text-overlay">주말 호캉스 추천</div></div>
+                <div class="insta-item"><img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=300" alt="insta"><div class="icon-overlay">📹</div></div>
+                <div class="insta-item"><img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=300" alt="insta"><div class="text-overlay">종로에 새로 생긴...</div></div>
+                <div class="insta-item"><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=300" alt="insta"><div class="text-overlay">여기 웬일이야?</div></div>
+                <div class="insta-item"><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=300" alt="insta"><div class="text-overlay">아늑호텔 릴레이...</div></div>
+                <div class="insta-item"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=300" alt="insta"><div class="text-overlay">NEW모델 누구?</div></div>
+            </div>
+
+            <div class="btn-more-wrap">
+                <button class="btn-more">더보기</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-left">
+                <strong>(주)Insta Hotel (호텔 인스타)</strong>
+                <p>
+                    대표자: 홍길동 | 사업자등록번호: 123-45-67890<br>
+                    주소: 경기도 수원시 영통구 영통로 94-6<br>
+                    Tel: 031-123-4567 | Fax: 031-123-4568 | Email: info@instahotelkorea.com<br>
+                    COPYRIGHT © 2026 INSTA HOTEL. ALL RIGHTS RESERVED.
+                </p>
+            </div>
+            <div class="footer-right">
+                <a href="#" title="Instagram"><svg class="sns-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.9 0-184.9zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a>
+                <a href="#" title="KakaoTalk"><svg class="sns-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M256 32C114.6 32 0 125.1 0 240c0 49.6 21.4 95 57 130.7C44.5 421.1 2.7 466 2.2 466.5c-2.2 2.3-2.8 5.7-1.5 8.7S4.8 480 8 480c66.3 0 116-31.8 140.6-51.4 32.7 12.3 69 19.4 107.4 19.4 141.4 0 256-93.1 256-208S397.4 32 256 32z"/></svg></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
